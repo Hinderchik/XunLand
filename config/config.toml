@@ -1,0 +1,63 @@
+# XunLand — живой конфиг. Сохраните файл — остров перестроится без перезапуска.
+# App ID: org.xunkal1.XunLand
+
+[general]
+side = "left"          # left | right | top | bottom
+rotation = 0           # 0 | 90 | 180 | 270 — принудительный поворот контента
+margin = 14            # отступ от грани экрана, px
+monitor = ""           # коннектор монитора ("DP-1", "eDP-1"); пусто = основной
+theme = "oled"         # oled | glass
+opacity = 0.96         # 0.25..1.0
+blur = true            # полупрозрачный фон под размытие композитора (Hyprland layerrule / KWin)
+hover_expand = true    # магнитное расширение при наведении
+hide_fullscreen = true # автоскрытие в полноэкранных играх
+font_family = "Noto Sans"
+
+[physics]
+stiffness = 420.0      # жёсткость пружины
+damping = 26.0         # затухание (ниже = упругее выпрыг)
+mass = 1.0
+bubble_stiffness = 360.0
+hover_stiffness = 520.0
+
+[geometry]
+collapsed_thickness = 46.0   # высота (top/bottom) или ширина (left/right) свёрнутой капсулы
+collapsed_length = 208.0     # длина свёрнутой капсулы
+expanded_thickness = 336.0   # толщина раскрытой карточки
+radius = 30.0                # радиус скругления карточки
+bubble_gap = 10.0            # зазор до отсоединённого мини-пузыря
+bubble_size = 62.0           # размер мини-пузыря
+
+[modules]
+media = true
+workspaces = true
+system = true
+audio = true
+notifications = true
+timer = true
+shelf = true
+battery = true
+bluetooth = true
+gpu = true
+
+[timing]
+audio_timeout_ms = 2200
+notification_timeout_ms = 5500
+osd_timeout_ms = 2400
+hover_collapse_ms = 700
+system_poll_ms = 1000
+media_position_poll_ms = 1000
+
+[media]
+preferred_player = ""
+artwork_size = 144
+accent_fallback = "#4C8DFF"
+
+[wm]
+backend = "auto"       # auto | kwin | hyprland | sway
+show_active_window = true
+
+[notifications]
+mode = "monitor"       # monitor (BecomeMonitor, не конфликтует) | daemon (захват org.freedesktop.Notifications) | off
+max_visible = 4
+respect_timeout = true

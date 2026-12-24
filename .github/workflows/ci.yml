@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  build:
+    name: Build & test (Arch Linux)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --user root
+    steps:
+      - name: Update system and install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git pkgconf curl \
+            rust cargo \
+            gtk4 gtk4-layer-shell libadwaita pango cairo glib2 gdk-pixbuf2 \
+            dbus libpulse wayland wayland-protocols libxkbcommon
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain versions
+        run: |
+          rustc --version
+          cargo --version
+          pkg-config --modversion gtk4 gtk4-layer-shell libadwaita
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Cargo check
+        run: cargo check --locked --all-targets
+
+      - name: Cargo test
+        run: cargo test --locked --release
+
+      - name: Cargo build (release)
+        run: cargo build --locked --release
+
+      - name: Smoke test CLI
+        run: |
+          ./target/release/xunland --version
+          ./target/release/xunland --help
+          ./target/release/xunland --print-config | head -20
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xunland-x86_64-linux
+          path: target/release/xunland
+          if-no-files-found: error
