@@ -17,7 +17,7 @@ fn build_gtk_layer_shell() {
 
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let vendor = manifest.join("vendor").join("gtk-layer-shell");
-    let gen = vendor.join("gen");
+    let gen_dir = vendor.join("gen");
 
     println!("cargo:rerun-if-changed={}", vendor.display());
 
@@ -32,8 +32,8 @@ fn build_gtk_layer_shell() {
         vendor.join("src/xdg-toplevel-surface.c"),
         vendor.join("src/gtk-priv-access.c"),
         vendor.join("src/simple-conversions.c"),
-        gen.join("wlr-layer-shell-unstable-v1.c"),
-        gen.join("xdg-shell.c"),
+        gen_dir.join("wlr-layer-shell-unstable-v1.c"),
+        gen_dir.join("xdg-shell.c"),
     ];
 
     let mut build = cc::Build::new();
@@ -42,7 +42,7 @@ fn build_gtk_layer_shell() {
         .include(vendor.join("include"))
         .include(vendor.join("src"))
         .include(vendor.join("gtk-priv/h"))
-        .include(&gen)
+        .include(&gen_dir)
         .define("GTK_LAYER_SHELL_MAJOR", "0")
         .define("GTK_LAYER_SHELL_MINOR", "10")
         .define("GTK_LAYER_SHELL_MICRO", "1")

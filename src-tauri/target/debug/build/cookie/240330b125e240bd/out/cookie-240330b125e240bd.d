@@ -1,0 +1,12 @@
+/home/xunkal1/XunLand/src-tauri/target/debug/build/cookie/240330b125e240bd/out/cookie-240330b125e240bd.d: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/builder.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/parse.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/jar.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/delta.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/same_site.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/expiration.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/prefix.rs
+
+/home/xunkal1/XunLand/src-tauri/target/debug/build/cookie/240330b125e240bd/out/libcookie-240330b125e240bd.rmeta: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/builder.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/parse.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/jar.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/delta.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/same_site.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/expiration.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/prefix.rs
+
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/lib.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/builder.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/parse.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/jar.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/delta.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/same_site.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/expiration.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cookie-0.18.4/src/prefix.rs:

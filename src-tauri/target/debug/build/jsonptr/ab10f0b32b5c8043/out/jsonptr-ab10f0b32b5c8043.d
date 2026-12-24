@@ -1,0 +1,17 @@
+/home/xunkal1/XunLand/src-tauri/target/debug/build/jsonptr/ab10f0b32b5c8043/out/jsonptr-ab10f0b32b5c8043.d: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/assign.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/delete.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/resolve.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/diagnostic.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer/slice.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/token.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/index.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/component.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/../README.md
+
+/home/xunkal1/XunLand/src-tauri/target/debug/build/jsonptr/ab10f0b32b5c8043/out/libjsonptr-ab10f0b32b5c8043.rmeta: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/assign.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/delete.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/resolve.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/diagnostic.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer/slice.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/token.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/index.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/component.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/../README.md
+
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/lib.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/assign.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/delete.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/resolve.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/diagnostic.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/pointer/slice.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/token.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/index.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/component.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonptr-0.8.2/src/../README.md:
+
+# env-dep:CARGO_PKG_VERSION=0.8.2

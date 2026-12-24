@@ -8,7 +8,8 @@
 use std::ffi::{CString, c_char, c_int};
 use std::os::raw::c_void;
 
-use gtk::ffi::{GdkMonitor, GtkWindow};
+use gdk::ffi::GdkMonitor;
+use gtk::ffi::GtkWindow;
 
 pub const LAYER_BACKGROUND: c_int = 0;
 pub const LAYER_BOTTOM: c_int = 1;
