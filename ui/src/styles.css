@@ -1,0 +1,744 @@
+/* ==========================================================================
+   XunLand · Dark Liquid Glass
+   Canvas 460x240 is fully transparent; only .island draws pixels.
+   ========================================================================== */
+
+:root {
+  --accent-rgb: 120, 140, 255;
+  --glass-bg: rgba(14, 15, 20, 0.74);
+  --text-hi: #f5f5f7;
+  --text-mid: rgba(245, 245, 247, 0.55);
+  --text-dim: rgba(245, 245, 247, 0.45);
+  --font: "Inter", "SF Pro Display", "Cantarell", "Noto Sans", -apple-system, sans-serif;
+  --spring-open: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-close: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* --------------------------------------------------------------------------
+   Canvas: fixed 460x240 logical px; the island is anchored inside it.
+   -------------------------------------------------------------------------- */
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+}
+
+/* Placement slots per dock mode. The island has its own width/height;
+   the slot only decides horizontal/vertical anchoring and offsets. */
+.canvas[data-dock="floating-top"],
+.canvas[data-dock="docked-top"] {
+  justify-items: center;
+  align-items: start;
+  align-content: start;
+}
+.canvas[data-dock="floating-top"] {
+  padding-top: 8px;
+}
+.canvas[data-dock="docked-top"] {
+  padding-top: 0;
+}
+
+.canvas[data-dock="floating-left"],
+.canvas[data-dock="docked-left"] {
+  justify-items: start;
+  align-items: center;
+  align-content: center;
+}
+.canvas[data-dock="floating-left"] {
+  padding-left: 10px;
+}
+.canvas[data-dock="docked-left"] {
+  padding-left: 0;
+}
+
+.canvas[data-dock="floating-right"],
+.canvas[data-dock="docked-right"] {
+  justify-items: end;
+  align-items: center;
+  align-content: center;
+}
+.canvas[data-dock="floating-right"] {
+  padding-right: 10px;
+}
+.canvas[data-dock="docked-right"] {
+  padding-right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Island base: liquid glass surface with rim light + ambient glow.
+   -------------------------------------------------------------------------- */
+.island {
+  --radius: 999px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  color: var(--text-hi);
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 10px 28px -8px rgba(0, 0, 0, 0.55),
+    0 14px 36px -10px rgba(var(--accent-rgb), 0.35);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  will-change: width, height, border-radius, transform;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    width 400ms var(--spring-open),
+    height 400ms var(--spring-open),
+    border-radius 400ms var(--spring-open),
+    border-color 250ms ease,
+    box-shadow 300ms ease;
+}
+
+.island.is-collapsing {
+  transition:
+    width 300ms var(--spring-close),
+    height 300ms var(--spring-close),
+    border-radius 300ms var(--spring-close),
+    border-color 250ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Ambient radial glow inside the card, tinted by the cover accent. */
+.island::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 70% at 22% 12%,
+    rgba(var(--accent-rgb), 0.32),
+    transparent 70%
+  );
+  opacity: 0.16;
+  transition: opacity 400ms ease;
+}
+.island.is-expanded::before {
+  opacity: 1;
+}
+
+/* Opposite side glow for depth. */
+.island::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%);
+}
+
+/* ---- Shapes per dock mode ---- */
+/* Top modes */
+.island[data-dock="floating-top"] {
+  border-radius: 999px;
+}
+.island[data-dock="floating-top"].is-expanded {
+  border-radius: 28px;
+}
+.island[data-dock="docked-top"] {
+  border-radius: 0 0 24px 24px;
+  border-top-color: transparent;
+  box-shadow:
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.12),
+    0 14px 36px -10px rgba(var(--accent-rgb), 0.35);
+}
+.island[data-dock="docked-top"].is-expanded {
+  border-radius: 0 0 30px 30px;
+}
+
+/* Side modes */
+.island[data-dock="floating-left"],
+.island[data-dock="floating-right"],
+.island[data-dock="docked-left"],
+.island[data-dock="docked-right"] {
+  border-radius: 999px;
+}
+.island[data-dock="docked-left"] {
+  border-radius: 0 24px 24px 0;
+  border-left-color: transparent;
+  box-shadow:
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.14),
+    10px 6px 28px -8px rgba(0, 0, 0, 0.55),
+    14px 0 36px -10px rgba(var(--accent-rgb), 0.35);
+}
+.island[data-dock="docked-right"] {
+  border-radius: 24px 0 0 24px;
+  border-right-color: transparent;
+  box-shadow:
+    inset -1px 0 0 0 rgba(255, 255, 255, 0.14),
+    -10px 6px 28px -8px rgba(0, 0, 0, 0.55),
+    -14px 0 36px -10px rgba(var(--accent-rgb), 0.35);
+}
+.island[data-dock="floating-left"].is-expanded,
+.island[data-dock="floating-right"].is-expanded {
+  border-radius: 26px;
+}
+.island[data-dock="docked-left"].is-expanded {
+  border-radius: 0 28px 28px 0;
+}
+.island[data-dock="docked-right"].is-expanded {
+  border-radius: 28px 0 0 28px;
+}
+
+/* ---- Concave "ears" for edge-attached modes (radial-gradient fillets) ---- */
+.ear {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background-color: transparent;
+}
+.island[data-dock="docked-top"] .ear-tl,
+.island[data-dock="docked-top"] .ear-tr {
+  opacity: 1;
+}
+.island[data-dock="docked-left"] .ear-tl,
+.island[data-dock="docked-left"] .ear-bl {
+  opacity: 1;
+}
+.island[data-dock="docked-right"] .ear-tr,
+.island[data-dock="docked-right"] .ear-br {
+  opacity: 1;
+}
+
+/* Top ears sit above the top corners, growing from the island's side colour. */
+.island[data-dock="docked-top"] .ear-tl {
+  top: 0;
+  left: -16px;
+  background: radial-gradient(circle at 0 100%, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+  transform-origin: bottom right;
+}
+.island[data-dock="docked-top"] .ear-tr {
+  top: 0;
+  right: -16px;
+  background: radial-gradient(circle at 100% 100%, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+  transform-origin: bottom left;
+}
+/* Left ears extend from the island's top/bottom-left corners. */
+.island[data-dock="docked-left"] .ear-tl {
+  top: -16px;
+  left: 0;
+  background: radial-gradient(circle at 100% 100%, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+}
+.island[data-dock="docked-left"] .ear-bl {
+  bottom: -16px;
+  left: 0;
+  background: radial-gradient(circle at 100% 0, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+}
+.island[data-dock="docked-right"] .ear-tr {
+  top: -16px;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+}
+.island[data-dock="docked-right"] .ear-br {
+  bottom: -16px;
+  right: 0;
+  background: radial-gradient(circle at 0 0, transparent 15.5px, rgba(14, 15, 20, 0.86) 16px);
+}
+/* Slight blur under the ears so they read as soft light, not vector shapes. */
+.ear {
+  filter: blur(0.4px);
+}
+
+/* --------------------------------------------------------------------------
+   Collapsed states
+   -------------------------------------------------------------------------- */
+.collapsed {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.top-idle {
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.idle-clock {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+}
+.idle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.9);
+}
+
+.top-compact {
+  justify-content: space-between;
+  padding: 0 12px 0 10px;
+}
+.mini-art {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.mini-art.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--text-mid);
+}
+.mini-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 8px;
+}
+.mini-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.mini-artist {
+  font-size: 10px;
+  color: var(--text-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+/* Side vertical capsule: art on top, vertical clock in the middle, eq below. */
+.side-compact {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 0 6px;
+}
+.vclock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 2px;
+  margin-top: 2px;
+}
+.vclock-hours {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-hi);
+}
+.vclock-minutes {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+/* --------------------------------------------------------------------------
+   Equalizer: 4 bars, subtle accent glow.
+   -------------------------------------------------------------------------- */
+.eq {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.eq span {
+  display: block;
+  width: 2.5px;
+  border-radius: 2px;
+  background: rgb(var(--accent-rgb));
+  box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.55);
+  transform-origin: center bottom;
+  height: 20%;
+  animation: eq-bounce 900ms ease-in-out infinite;
+  transition: height 400ms ease;
+}
+.eq span:nth-child(1) {
+  animation-delay: -200ms;
+  animation-duration: 820ms;
+}
+.eq span:nth-child(2) {
+  animation-delay: -520ms;
+  animation-duration: 980ms;
+}
+.eq span:nth-child(3) {
+  animation-delay: -80ms;
+  animation-duration: 760ms;
+}
+.eq span:nth-child(4) {
+  animation-delay: -640ms;
+  animation-duration: 1040ms;
+}
+.eq.is-paused span {
+  animation: none;
+  height: 18%;
+  opacity: 0.55;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    height: 22%;
+  }
+  25% {
+    height: 80%;
+  }
+  50% {
+    height: 48%;
+  }
+  75% {
+    height: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Expanded card
+   -------------------------------------------------------------------------- */
+.expanded {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px 9px;
+  gap: 8px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 240ms ease 60ms,
+    transform 300ms var(--spring-open) 60ms;
+}
+.island.is-expanded .reveal {
+  opacity: 1;
+  transform: scale(1);
+}
+.island.is-expanded .reveal:nth-child(2) {
+  transition-delay: 90ms;
+}
+.island.is-expanded .reveal:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+/* --- Top block: art + title + artist + mode button --- */
+.exp-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+}
+.cover {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex: none;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+/* In the 380px side card the cover/typography get a bit more room. */
+.island[data-dock="floating-left"] .cover,
+.island[data-dock="floating-right"] .cover,
+.island[data-dock="docked-left"] .cover,
+.island[data-dock="docked-right"] .cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+}
+.cover.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--text-mid);
+}
+.exp-text {
+  flex: 1;
+  min-width: 0;
+}
+.exp-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.exp-artist {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.exp-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* --- Middle block: progress bar --- */
+.exp-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.progress-wrap {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: height 150ms ease;
+  overflow: visible;
+}
+.progress-wrap:hover .progress-track {
+  height: 6px;
+}
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb));
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+  min-width: 2px;
+  pointer-events: none;
+}
+.progress-knob {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5f5f7;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 150ms ease;
+  pointer-events: none;
+}
+.progress-wrap:hover .progress-knob {
+  transform: translate(-50%, -50%) scale(1);
+}
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  letter-spacing: 0.01em;
+}
+
+/* --- Bottom block: transport + quick toggles --- */
+.exp-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+.quick-toggles {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+/* Buttons: round hover pad + tactile press. */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--text-hi);
+  opacity: 0.92;
+  transition:
+    background-color 150ms ease,
+    transform 120ms ease,
+    opacity 150ms ease,
+    color 150ms ease;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+.icon-btn:active {
+  transform: scale(0.92);
+}
+.icon-btn.primary {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.icon-btn.primary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.icon-btn.small {
+  width: 24px;
+  height: 24px;
+  color: var(--text-mid);
+}
+.icon-btn.small:hover {
+  color: var(--text-hi);
+}
+.icon-btn.active {
+  color: rgb(var(--accent-rgb));
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.icon-btn.active:hover {
+  background: rgba(var(--accent-rgb), 0.22);
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+  flex: none;
+}
+
+/* Volume mini-slider shown when volume button is focused/hovered */
+.vol-slider {
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  cursor: pointer;
+  flex: none;
+}
+.vol-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb));
+}
+
+/* Mode popover above the dock button */
+.mode-popover {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(18, 19, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+}
+.mode-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  font-size: 11px;
+  color: var(--text-hi);
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+.mode-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.mode-item.active {
+  background: rgba(var(--accent-rgb), 0.18);
+  color: rgb(var(--accent-rgb));
+}
+.mode-item svg {
+  flex: none;
+}
+
+/* Small timers (timer/compact) - not used in idle by default */
+.timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-mid);
+}
