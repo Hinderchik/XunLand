@@ -46,6 +46,22 @@ Tauri v2 на Linux = **GTK3 + WebKitGTK** (`tao 0.38` → `gtk 0.19`, `webkit2g
    (`wayland-client` + `zwlr-layer-shell` из `wayland-protocols`), управляющий посадкой
    tao-окна, либо режим X11 (`x11rb`) с `_NET_WM_WINDOW_TYPE_DOCK`/ strut.
 
+Уточнения, проверенные на этом хосте и в исходниках (2026-12-24):
+- Arch **extra/gtk-layer-shell 0.10.1-1** (GTK3-версия, LGPL-3.0, зависит только от gtk3+wayland) —
+  устанавливается обычным `pacman`, в отличие от недоступного `gtk4-layer-shell-0` pkg-config модуля;
+- crates.io `gtk-layer-shell 0.8.2` / `-sys 0.7.2` помечены **UNMAINTAINED** и собраны под GTK 0.18
+  (tao использует gtk 0.19) → брать не crate, а **ручной FFI-шим** (~10 функций C API:
+  `gtk_layer_shell_init_for_window`, `set_layer`, `set_anchor`, `set_margin`,
+  `set_exclusive_zone`, `auto_exclusive_zone`, `set_keyboard_mode`) через
+  `#[link(name = "gtk_layer_shell")]` + `gtk 0.19`, уже используемый в `tauri`;
+- tao для frameless-окна на Wayland ставит пустой titlebar `EventBox` (CSD),
+  `window.rs:193` — это не `set_use_custom_surface`, поэтому layer-shell init должен вызываться
+  **до первого `show()`** (окно в конфиге `visible: false`), сам `gtk_layer_shell` выполнит
+  `gdk_wayland_window_set_use_custom_surface`;
+- `skip_taskbar` на Wayland не нужен (layer-surface и так не в таскбаре), на X11 tao делает
+  `set_skip_taskbar_hint` (`event_loop.rs:399`);
+- текущая сессия: KDE Plasma 6 / **KWin Wayland** — первая целевая среда приёмки.
+
 ### Клик-сквозь (click-through)
 
 - **X11:** tao реализует `set_ignore_cursor_events` через `input_shape_combine_region`
@@ -125,8 +141,7 @@ XunLand/
 ### Шаг 0. Подготовка окружения (проверено на этом хосте)
 - `node 22.24`, `npm 10.9.9` — есть; `webkit2gtk-4.1` 2.54.5 и `gtk+-3.0` 3.24.52 — есть.
 - Установить: `cargo install tauri-cli --version "^2"` (или `npm i -D @tauri-apps/cli`),
-  пакет `gtk-layer-shell` (GTK3-версия, AUR) + его `.pc`-файл для pkg-config,
-  `libayatana-appindicator3-dev` (для tray), `librsvg2-dev`.
+  **`sudo pacman -S gtk-layer-shell`** (extra, 0.10.1), `libayatana-appindicator3-dev` (tray), `librsvg2-dev`.
 - Проверка перед миграцией: `pkg-config --modversion gtk-layer-shell`.
 
 **Критерий:** `cargo tauri --version` печатает 2.x, `pkg-config --modversion gtk-layer-shell` ≠ ошибка.
@@ -281,7 +296,7 @@ UI-код не содержит Linux-специфики кроме `src-tauri/s
 
 | Риск | Решение |
 |---|---|
-| `gtk-layer-shell` (GTK3) нет в репозиториях Arch | собрать из AUR в CI-контейнере; fallback-путь: отдельный `wayland-client` + `zwlr-layer-shell` клиент-прослойщик |
+| `gtk-layer-shell` (GTK3) crate unmaintained / GTK версия не совпадает | брать C-библиотеку из `extra/gtk-layer-shell` и писать свой тонкий FFI-шим под gtk 0.19; fallback-путь: отдельный `wayland-client` + `zwlr-layer-shell` клиент-прослойщик |
 | tao может не отдавать нужный `wl_surface` момент для `init_for_window` | `on_window_created` hook + raw-window-handle; при неудаче — пересоздать окно с `visible:false` и привязать слой до `show` |
 | Wayland-клики: остров не принимает клики, если композитор глушит overlay | `exclusive_zone` + хоткей global-shortcut + документированные правила Hyprland/Sway/KWin |
 | WebKitGTK RSS выше Cairo | окно = минимальный размер контента, compositor-only анимации, `visible:false` до кадра, лимит обложки 256 px |
