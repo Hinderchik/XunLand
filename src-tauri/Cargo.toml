@@ -1,0 +1,63 @@
+[package]
+name = "xunland-app"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.92"
+authors = ["xunkal1"]
+description = "XunLand — Dynamic Island for Linux desktops (Tauri v2 / GTK3 / WebKitGTK)"
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "xunland"
+path = "src/main.rs"
+
+[lib]
+name = "xunland_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+cc = "1"
+
+[dependencies]
+# Tauri v2 (Linux: GTK3 + WebKitGTK via tao/wry).
+tauri = { version = "2.13", default-features = false, features = ["wry", "compression", "x11", "dbus"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Linux windowing: the same GTK3 stack Tauri links against, plus raw GDK/cairo
+# for the per-frame input shape and layer-shell placement.
+gtk = "0.19"
+gdk = "0.19"
+glib = "0.22"
+cairo-rs = "0.22"
+
+# MPRIS media control (synchronous dbus-rs client, runs on its own thread).
+mpris = "2.1"
+
+# Volume / audio state.
+libpulse-binding = "2.30"
+
+# Artwork download + dominant colour extraction.
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+sha2 = "0.11"
+
+# Shared domain types (media state, audio state, dock modes, config).
+xunland-core = { path = "../crates/xunland-core" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1

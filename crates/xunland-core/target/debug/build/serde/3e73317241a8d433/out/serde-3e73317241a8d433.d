@@ -1,0 +1,14 @@
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/3e73317241a8d433/out/serde-3e73317241a8d433.d: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/6d0b11390a6b9f5d/out/private.rs
+
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/3e73317241a8d433/out/libserde-3e73317241a8d433.rlib: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/6d0b11390a6b9f5d/out/private.rs
+
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/3e73317241a8d433/out/libserde-3e73317241a8d433.rmeta: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/6d0b11390a6b9f5d/out/private.rs
+
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/6d0b11390a6b9f5d/out/private.rs:
+
+# env-dep:OUT_DIR=/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/serde/6d0b11390a6b9f5d/out

@@ -1,0 +1,10 @@
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/notify-types/f3aeddb5ffe87de3/out/notify_types-f3aeddb5ffe87de3.d: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_full.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_mini.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/event.rs
+
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/notify-types/f3aeddb5ffe87de3/out/libnotify_types-f3aeddb5ffe87de3.rlib: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_full.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_mini.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/event.rs
+
+/home/xunkal1/XunLand/crates/xunland-core/target/debug/build/notify-types/f3aeddb5ffe87de3/out/libnotify_types-f3aeddb5ffe87de3.rmeta: /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/lib.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_full.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_mini.rs /home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/event.rs
+
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/lib.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_full.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/debouncer_mini.rs:
+/home/xunkal1/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/notify-types-2.3.1/src/event.rs:

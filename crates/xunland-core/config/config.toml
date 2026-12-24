@@ -1,0 +1,32 @@
+# XunLand — конфиг Tauri-оболочки (Dynamic Island, Liquid Glass).
+# Приложение читает этот файл при старте. Секции legacy GTK-оболочки
+# ([general], [physics], [geometry], ...) игнорируются, но дальше в файле
+# остаются нетронутыми, поэтому один config.toml подходит обеим сборкам.
+
+[dock]
+mode = "floating-top"   # floating-top | docked-top | docked-left | docked-right | floating-left | floating-right
+canvas_width = 460.0
+canvas_height = 240.0
+idle_width = 200.0
+idle_height = 34.0
+compact_width = 310.0
+compact_height = 38.0
+expanded_width = 420.0
+expanded_height = 165.0
+side_compact_width = 42.0
+side_compact_height = 136.0
+side_expanded_width = 380.0
+side_expanded_height = 165.0
+hover_expand_ms = 160
+hover_collapse_ms = 220
+
+[media]
+preferred_player = ""
+artwork_size = 160
+accent_fallback = "#788CFF"
+position_poll_ms = 1000
+
+[system]
+poll_ms = 1500
+quick_toggles = true
+compositor_hints = true
