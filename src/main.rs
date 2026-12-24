@@ -74,6 +74,9 @@ fn main() -> anyhow::Result<()> {
         .build()
         .context("не удалось запустить tokio runtime")?;
     let handle = rt.handle().clone();
+    // Let synchronous setup construct tokio resources (e.g. `UnixListener::bind` in IPC)
+    // inside the runtime context. Dropped before the blocking `block_on` below.
+    let rt_entered = rt.enter();
 
     let (event_tx, event_rx) = mpsc::channel::<AppEvent>();
 
@@ -116,6 +119,7 @@ fn main() -> anyhow::Result<()> {
     }
 
     // Window manager backend (KWin / Hyprland / Sway) — detect once before the UI starts.
+    drop(rt_entered);
     let (wm_tx, wm_rx) = tokio::sync::mpsc::unbounded_channel::<WmCommand>();
     if cfg.modules.workspaces || cfg.general.hide_fullscreen {
         match rt.block_on(wm::detect(cfg.wm.backend)) {
